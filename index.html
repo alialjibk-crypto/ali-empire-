@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>إمبراطورية علي الجبور</title>
+    <style>
+        :root { --gold: #ffd700; --bg: #000; --card: #121212; }
+        body { background: var(--bg); color: #fff; font-family: sans-serif; margin: 0; overflow: hidden; height: 100vh; }
+        
+        /* الهيدر */
+        .header { height: 60px; background: #000; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; border-bottom: 1px solid #222; }
+        .remote-btn { background: var(--gold); border: none; padding: 5px 15px; border-radius: 8px; font-weight: bold; }
+
+        /* منطقة المحتوى المتحركة */
+        .main-container { height: calc(100vh - 130px); width: 100%; position: relative; overflow-y: auto; }
+        #kaiden-view { display: none; width: 100%; height: 100%; border: none; position: absolute; top: 0; left: 0; z-index: 100; }
+
+        /* البطاقات البرمجية (مثل صورتك) */
+        .card { background: var(--card); margin: 15px; padding: 20px; border-radius: 15px; border: 1px solid #222; }
+        .match-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #222; }
+
+        /* شريط التنقل (مثل صورتك) */
+        .nav-bar { position: fixed; bottom: 0; width: 100%; height: 70px; background: #000; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #222; padding-bottom: env(safe-area-inset-bottom); }
+        .nav-item { color: #666; font-size: 11px; text-align: center; cursor: pointer; }
+        .nav-item.active { color: var(--gold); }
+        .reel-btn { background: var(--gold); width: 50px; height: 50px; border-radius: 50%; margin-top: -30px; border: 4px solid #000; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <button class="remote-btn">REMOTE</button>
+        <h4 id="app-title">إمبراطورية علي الجبور</h4>
+        <span>👑</span>
+    </div>
+
+    <div class="main-container">
+        <div id="home-view">
+            <div class="card" style="background: linear-gradient(90deg, #1e3c72, #2a5298); text-align: center;">
+                🤖 ذاكرة الجبوري AI: تلخيص | تعديل صور
+            </div>
+            
+            <h3 style="padding-right: 20px; color: var(--gold);">🏆 مباريات اليوم</h3>
+            <div class="card">
+                <div class="match-row"><span>⚽ ريال مدريد VS برشلونة</span><span style="color: var(--gold);">9:00 PM</span></div>
+                <div class="match-row" style="border:none;"><span>⚽ الهلال VS النصر</span><span style="color: var(--gold);">8:30 PM</span></div>
+            </div>
+            
+            <div style="text-align: center; color: #555; font-size: 12px; margin-top: 50px;">
+                © إمبراطورية علي الجبور - جميع الحقوق محفوظة
+            </div>
+        </div>
+
+        <iframe id="kaiden-view" src=""></iframe>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-item active" onclick="nav('home')">🏠<br>الرئيسية</div>
+        <div class="nav-item" onclick="nav('kaiden')">📺<br>كايدن</div>
+        <div class="nav-item"><div class="reel-btn">🎬</div></div>
+        <div class="nav-item" onclick="alert('فتح الدردشة...')">💬<br>دردشة</div>
+        <div class="nav-item" onclick="alert('التنبيهات نشطة')">🔔<br>تنبيهات</div>
+    </div>
+
+    <script>
+        function nav(page) {
+            const home = document.getElementById('home-view');
+            const kaiden = document.getElementById('kaiden-view');
+            const title = document.getElementById('app-title');
+            
+            // مسح الحالة النشطة
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+            if (page === 'home') {
+                home.style.display = 'block';
+                kaiden.style.display = 'none';
+                title.innerText = "إمبراطورية علي الجبور";
+                document.querySelectorAll('.nav-item')[0].classList.add('active');
+            } else if (page === 'kaiden') {
+                home.style.display = 'none';
+                kaiden.style.display = 'block';
+                title.innerText = "بث مباشر - كايدن TV";
+                document.querySelectorAll('.nav-item')[1].classList.add('active');
+                
+                // تشغيل الرابط فقط عند الحاجة لمنع رسائل الخطأ عند البداية
+                if (kaiden.src === "" || kaiden.src !== "https://v.kaiden.tv/") {
+                    kaiden.src = "https://v.kaiden.tv/";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+
+
